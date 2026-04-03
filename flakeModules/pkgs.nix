@@ -381,7 +381,7 @@ in
       }: let
         cfg = config.cardano-parts;
         cfgPkgs = cfg.pkgs;
-        caPkgs = localFlake.inputs.capkgs.packages.${system};
+        caPkgs = localFlake.inputs.capkgs.packages.${system} or {};
 
         mkPkg = name: pkg: {
           ${name} = mkOption {
@@ -461,7 +461,8 @@ in
         };
 
         pkgsSubmodule = let
-          inherit (localFlake.inputs.blockperf.packages.x86_64-linux) blockperf;
+          blockperf = localFlake.inputs.blockperf.packages.${system}.blockperf
+            or localFlake.inputs.blockperf.packages.x86_64-linux.blockperf;
           # blockperf = caPkgs.blockperf-cardano-foundation-blockperf-main-d757f38;
 
           credential-manager-release = "IntersectMBO-credential-manager-0-1-5-0-ba221bd";
